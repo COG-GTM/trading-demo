@@ -8,6 +8,7 @@ Prerequisites: a Debian/Ubuntu machine with `sudo` (`setup.sh` installs PostgreS
 
 ```bash
 # Regenerate seed data (optional: seed_data.sql is committed; only needed after editing seed_data.py)
+sudo apt-get update
 sudo apt-get install -y python3-venv
 python3 -m venv .venv
 . .venv/bin/activate
@@ -22,7 +23,7 @@ chmod +x setup.sh
 psql postgresql://centrica_demo:demo_password@localhost:5432/centrica_trading
 ```
 
-On Ubuntu 24.04 and other recent Debian/Ubuntu releases there is no `python` or `pip` command by default, and a system-wide `pip install` is refused (PEP 668), hence the virtual environment above. If another PostgreSQL cluster already uses port 5432, the new cluster may listen on 5433 instead; check with `pg_lsclusters` and change the port in the URLs here and in `CENTRICA_DSN` below.
+On Ubuntu 24.04 and other recent Debian/Ubuntu releases there is no `python` or `pip` command by default, and a system-wide `pip install` is refused (PEP 668), hence the virtual environment above.
 
 ## Schema
 
@@ -133,4 +134,4 @@ All data is generated with `numpy.random.seed(42)`. Running `python seed_data.py
 - `setup.sh` — One-command database setup script
 - `validate_cargo.py` — Asserts the 4 LNG cargo arbitrage anomalies reproduce
 - `dashboard/index.html` — Self-contained LNG cargo arbitrage dashboard (open in a browser; no server needed)
-- `dashboard/generate.py` — Regenerates `dashboard/index.html` (`python dashboard/generate.py`, requires `numpy`)
+- `dashboard/generate.py` — Regenerates `dashboard/index.html` (`python dashboard/generate.py` inside the virtual environment above, which provides `numpy`)
