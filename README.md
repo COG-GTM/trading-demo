@@ -58,8 +58,9 @@ cargo_pnl_impact  = net_arb * cargo.qty_mmbtu
 
 `favored_region = 'Asia'` when `net_arb > 0`; the `alert_band_usd` ($1.50) flags a
 spread dislocation when breached. Validate the cargo anomalies with
-`python3 validate_cargo.py` (standard library only, prints PASS/FAIL per anomaly; set
-`CENTRICA_DSN` to point it at a different database URL).
+`python3 validate_cargo.py` (standard library only, but it shells out to the `psql` client that
+`setup.sh` installs; prints PASS/FAIL per anomaly; set `CENTRICA_DSN` to point it at a different
+database URL).
 
 ## Seeded Anomalies
 
