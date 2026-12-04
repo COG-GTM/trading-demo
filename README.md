@@ -4,8 +4,14 @@ Synthetic energy-trading dataset for demonstrating **DANA** (Devin's Data Analys
 
 ## Quick Start
 
+Prerequisites: a Debian/Ubuntu machine with `sudo` (`setup.sh` installs PostgreSQL with `apt-get` and runs it as the `postgres` user). Python 3 is needed only to regenerate data or run the validator.
+
 ```bash
-# Generate seed data (if seed_data.sql doesn't exist)
+# Regenerate seed data (optional: seed_data.sql is committed; only needed after editing seed_data.py)
+sudo apt-get update
+sudo apt-get install -y python3-venv
+python3 -m venv .venv
+. .venv/bin/activate
 pip install numpy
 python seed_data.py
 
@@ -16,6 +22,8 @@ chmod +x setup.sh
 # Connect
 psql postgresql://centrica_demo:demo_password@localhost:5432/centrica_trading
 ```
+
+On Ubuntu 24.04 and other recent Debian/Ubuntu releases there is no `python` or `pip` command by default, and a system-wide `pip install` is refused (PEP 668), hence the virtual environment above.
 
 ## Schema
 
@@ -50,7 +58,9 @@ cargo_pnl_impact  = net_arb * cargo.qty_mmbtu
 
 `favored_region = 'Asia'` when `net_arb > 0`; the `alert_band_usd` ($1.50) flags a
 spread dislocation when breached. Validate the cargo anomalies with
-`python validate_cargo.py` (prints PASS/FAIL per anomaly).
+`python3 validate_cargo.py` (standard library only, but it shells out to the `psql` client that
+`setup.sh` installs; prints PASS/FAIL per anomaly; set `CENTRICA_DSN` to point it at a different
+database URL).
 
 ## Seeded Anomalies
 
@@ -115,7 +125,7 @@ These are embedded in the data for the live demo. DANA should be able to discove
 
 ## Reproducibility
 
-All data is generated with `numpy.random.seed(42)`. Running `python seed_data.py` will always produce identical output.
+All data is generated with `numpy.random.seed(42)`. Running `python seed_data.py` (inside the virtual environment above) will always produce identical output.
 
 ## Files
 
@@ -124,3 +134,5 @@ All data is generated with `numpy.random.seed(42)`. Running `python seed_data.py
 - `seed_data.sql` — Generated INSERT statements (auto-created by `seed_data.py`)
 - `setup.sh` — One-command database setup script
 - `validate_cargo.py` — Asserts the 4 LNG cargo arbitrage anomalies reproduce
+- `dashboard/index.html` — Self-contained LNG cargo arbitrage dashboard (open in a browser; no server needed)
+- `dashboard/generate.py` — Regenerates `dashboard/index.html` (`python dashboard/generate.py` inside the virtual environment above, which provides `numpy`)
